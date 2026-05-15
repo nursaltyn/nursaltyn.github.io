@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
     <meta charset="UTF-8">
@@ -10,690 +10,1361 @@
     <link rel="icon" media="(prefers-color-scheme:light)" href="./assets/img/favicon.png" type="image/png" />
     <script src="./assets/js/favicon-switcher.js" type="application/javascript"></script>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/academicons/1.8.6/css/academicons.min.css integrity="sha256-uFVgMKfistnJAfoCUQigIl+JfUaP47GrRKjf6CTPVmw=" crossorigin=anonymous>
     <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css integrity="sha256-+N4/V/SbAFiW1MPBCXnfnP9QSN3+Keu+NlB+0ev/YKQ=" crossorigin=anonymous>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;700&display=swap">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
 
 
     <title>Nursulu Sagimbayeva</title>
     <style>
+        /* Default Dark Theme */
+        :root {
+            --bg-dark: #0f1419;
+            --bg-darker: #0a0e13;
+            --bg-accent: #1a1f2e;
+            --text-primary: #e8ecf1;
+            --text-secondary: #a0aec0;
+            --text-muted: #64748b;
+            --accent-primary: #7dd3fc;
+            --accent-secondary: #93c5fd;
+            --accent-tertiary: #fb7185;
+            --success: #10b981;
+            --gradient-1: linear-gradient(135deg, #7dd3fc 0%, #93c5fd 100%);
+            --gradient-2: linear-gradient(135deg, #fb7185 0%, #f97316 100%);
+            --shadow-sm: 0 2px 8px rgba(0, 217, 255, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 217, 255, 0.1);
+            --shadow-lg: 0 16px 48px rgba(0, 217, 255, 0.15);
+            --border-color: rgba(0, 217, 255, 0.1);
+            --border-color-hover: rgba(0, 217, 255, 0.2);
+            --card-bg: linear-gradient(135deg, rgba(26, 31, 46, 0.6) 0%, rgba(20, 25, 35, 0.4) 100%);
+            --card-bg-hover: linear-gradient(135deg, rgba(26, 31, 46, 0.95) 0%, rgba(20, 25, 35, 0.7) 100%);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            
+            --fs-base: 16px;
+            --fs-sm: 0.875rem;
+            --fs-md: 1.125rem;
+            --fs-lg: 1.375rem;
+            --fs-xl: 1.75rem;
+            --fs-xxl: 2.5rem;
+        }
+
+        /* Light Theme */
+        html[data-theme="light"] {
+            --bg-dark: #f8fafc;
+            --bg-darker: #f1f5f9;
+            --bg-accent: #e2e8f0;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            /* --accent-primary: #0891b2;
+            --accent-secondary: #4f46e5;
+            --accent-tertiary: #db2777; */
+            --accent-primary: #38bdf8;
+            --accent-secondary: #818cf8;
+            --accent-tertiary: #f472b6;
+            --success: #059669;
+            --gradient-1: linear-gradient(135deg, #0891b2 0%, #4f46e5 100%);
+            --gradient-2: linear-gradient(135deg, #db2777 0%, #ea580c 100%);
+            --shadow-sm: 0 2px 8px rgba(8, 145, 178, 0.08);
+            --shadow-md: 0 8px 24px rgba(8, 145, 178, 0.12);
+            --shadow-lg: 0 16px 48px rgba(8, 145, 178, 0.15);
+            --border-color: rgba(8, 145, 178, 0.15);
+            --border-color-hover: rgba(8, 145, 178, 0.25);
+            --card-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.7) 100%);
+            --card-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.9) 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
         body {
-            font-family: "Montserrat", Segoe UI, Tahoma, Geneva, Verdana, sans-serif;
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             margin: 0;
             padding: 0;
-            background-color: #f8f9fa;
-            color: #343a40;
+            padding-top: 88px;
+            background: linear-gradient(180deg, var(--bg-darker) 0%, var(--bg-dark) 50%, var(--bg-accent) 100%);
+            color: var(--text-primary);
             display: flex;
             flex-direction: column;
             min-height: 100vh;
+            font-size: var(--fs-base);
+            line-height: 1.6;
+            background-attachment: fixed;
+            transition: background 0.3s ease;
+        }
+
+        /* Animated background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 217, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(236, 72, 153, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        html[data-theme="light"] body::before {
+            background: radial-gradient(circle at 20% 50%, rgba(8, 145, 178, 0.08) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 50%, rgba(219, 39, 119, 0.08) 0%, transparent 50%);
         }
 
         header {
-            background-color: #e7cdc8;
-            color: #ffffff;
-            text-align: center;
-            padding: 40px 20px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: linear-gradient(180deg, rgba(26, 31, 46, 0.92) 0%, rgba(15, 20, 25, 0.8) 100%);
+            backdrop-filter: blur(22px);
+            color: var(--text-primary);
+            padding: 0.75rem 1.5rem;
             width: 100%;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        html[data-theme="light"] header {
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.96) 0%, rgba(241, 245, 249, 0.92) 100%);
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .topbar-actions .theme-toggle {
+            margin-left: auto;
+        }
+
+        .header-content {
+            text-align: center;
+            flex: 1;
         }
 
         h1, h2 {
-            margin-bottom: 10px;
+            margin-bottom: 0.75rem;
+            margin-top: 0;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: var(--fs-xl);
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         p {
-            font-size: 16px;
-            line-height: 1.6;
+            font-size: var(--fs-base);
+            line-height: 1.5;
+            margin: 0.3rem 0;
+        }
+
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 0.75rem;
+            padding: 0.5rem 0.75rem;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.25rem;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-color-hover);
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.15) 0%, rgba(99, 102, 241, 0.15) 100%);
+            transform: scale(1.05);
+        }
+
+        html[data-theme="light"] .theme-toggle {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.1) 0%, rgba(79, 70, 229, 0.1) 100%);
         }
 
         nav {
-        background-color: #8d5e58;
-        padding: 5px 0;
-        text-align: center;
-        width: 100%;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); /* Add a subtle box shadow for depth */
+            position: relative;
+            z-index: 100;
+            background: linear-gradient(90deg, rgba(26, 31, 46, 0.9) 0%, rgba(15, 20, 25, 0.95) 100%);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            transition: var(--transition);
+        }
+
+        html[data-theme="light"] nav {
+            background: linear-gradient(90deg, rgba(248, 250, 252, 0.95) 0%, rgba(241, 245, 249, 0.9) 100%);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            gap: 0.5rem;
         }
 
         nav a {
             display: inline-block;
-            margin: 0 15px;
+            padding: 0.75rem 1.25rem;
             text-decoration: none;
-            color: #ffffff;
-            font-weight: bold;
-            font-size: 16px;
-            padding: 10px 15px;
-            border-radius: 5px;
-            transition: background-color 0.3s, color 0.3s;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: var(--fs-base);
+            border-radius: 0.5rem;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
         }
 
         nav a::before {
-            content: '\2022';
-            color: #adb5bd;
-            margin-right: 10px;
+            content: '';
+            display: none;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-1);
+            transition: width 0.3s ease;
         }
 
         nav a:hover {
-            background-color: #e7cdc8; /* Change the background color on hover */
-            color: #343a40; /* Change the text color on hover */
+            color: var(--accent-primary);
+            transform: translateY(-2px);
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.75rem 1rem;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .menu-toggle:hover {
+            transform: scale(1.1);
         }
 
         .flex-container {
-        display: flex;
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        flex-grow: 1;
-    }
+            position: relative;
+            z-index: 1;
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            flex-grow: 1;
+            gap: 2rem;
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Connected Profile + Bio Block */
+        .profile-bio-container {
+            display: flex;
+            width: 100%;
+            flex-direction: row;
+            gap: 0;
+            background: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            overflow: hidden;
+        }
+
+        .profile-bio-container:hover {
+            border-color: var(--border-color-hover);
+            box-shadow: var(--shadow-lg);
+        }
 
         .profile-section {
-            padding: 20px;
+            padding: 2.5rem;
             text-align: center;
-            width: 40%; /* Adjusted width for the profile section */
-            box-sizing: border-box;
+            flex: 0 1 35%;
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.6) 0%, rgba(20, 25, 35, 0.4) 100%);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: var(--transition);
+        }
+
+        .profile-section:hover {
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8) 0%, rgba(20, 25, 35, 0.6) 100%);
+        }
+
+        html[data-theme="light"] .profile-section {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.8) 0%, rgba(241, 245, 249, 0.6) 100%);
+        }
+
+        html[data-theme="light"] .profile-section:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(241, 245, 249, 0.8) 100%);
         }
 
         .profile {
             border-radius: 50%;
-            max-width: 200px; /* Adjusted size of the photo */
-            margin: 20px auto;
+            max-width: 140px;
+            margin: 0 auto 1.5rem;
             display: block;
+            box-shadow: 0 0 40px rgba(0, 217, 255, 0.2);
+            transition: var(--transition);
+            border: 3px solid rgba(0, 217, 255, 0.3);
         }
 
-        .bio-section {
-            padding: 20px;
-            width: 60%; /* Adjusted width for the bio section */
-            box-sizing: border-box;
-            text-align: left;
+        html[data-theme="light"] .profile {
+            box-shadow: 0 0 40px rgba(8, 145, 178, 0.25);
+            border-color: rgba(8, 145, 178, 0.4);
         }
 
-        .social-icons {
-            margin-top: 20px;
+        .profile:hover {
+            transform: scale(1.08) rotateZ(-2deg);
+            box-shadow: 0 0 60px rgba(0, 217, 255, 0.4);
+            border-color: rgba(0, 217, 255, 0.6);
         }
 
-        .social-icons a {
-            display: inline-block;
-            margin: 0 15px;
-            text-decoration: none;
-            color: #343a40;
-            font-size: 24px;
-        }
-
-        .social-icons a:hover {
-            transform: scale(1.3); /* Increase size on hover */
-            filter: brightness(1.2); /* Add brightness effect on hover */
+        html[data-theme="light"] .profile:hover {
+            box-shadow: 0 0 60px rgba(8, 145, 178, 0.35);
+            border-color: rgba(8, 145, 178, 0.6);
         }
 
         .profile-description {
-        margin-top: 20px;
-        text-align: center;
+            margin: 0;
+            text-align: center;
         }
 
         .name {
-            font-size: 24px;
-            font-weight: bold;
-            margin: 5px 0;
+            font-size: var(--fs-xl);
+            font-weight: 800;
+            margin: 0.5rem 0;
+            background: var(--gradient-1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .affiliation {
-            font-size: 18px;
-            margin: 5px 0;
+            font-size: var(--fs-md);
+            margin: 0.5rem 0;
+            color: var(--accent-secondary);
+            font-weight: 600;
         }
 
         .location {
-            font-size: 16px;
-            margin: 5px 0;
+            font-size: var(--fs-base);
+            margin: 0.5rem 0;
+            color: var(--text-muted);
         }
 
-        .bio-list {
-        list-style-type: none; /* Remove default list style */
-        padding: 0;
-        }
-
-        .bio-list li {
-            margin-bottom: 10px;
-            padding-left: 20px; /* Adjust the spacing between the dot and the text */
-            position: relative;
-        }
-
-        .bio-list li::before {
-            content: '\2022'; /* Use a fat dot as the bullet point */
-            color: #6c757d; /* Color of the dot */
-            font-weight: bold;
-            display: inline-block;
-            width: 1em;
-            margin-left: -1em;
-            position: absolute;
-            left: 0;
-        }
-
-        .projects-section {
-            padding: 20px;
-            width: 70%;
-            box-sizing: border-box;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 10px;
-            margin: 20px auto;
-            text-align: center;
-        }
-
-        /* .project-container {
+        .social-icons {
+            margin-top: 1.5rem;
             display: flex;
-            align-items: center; /* Align items vertically in the flex container */
-            /* margin-bottom: 30px;
-            margin-left: 200px;
-        } */ 
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
 
-        .project-container {
-            display: flex;
-            width: 50%;
-            margin-bottom: 30px;
-            margin-left: 230px;
+        .social-icons a {
+            display: inline-flex;
             align-items: center;
-            text-align: left;
-            border: 1px solid #ffffff; /* Border color */
-            border-radius: 10px; /* Border radius */
-            padding: 20px; /* Padding inside the container */
-            transition: transform 0.3s, filter 0.3s, box-shadow 0.3s;
-        }
-
-        .project-container img {
-            max-width: 100%;
-            max-height: 150px;
-            border-radius: 8px;
-            margin-right: 20px; /* Adjusted margin to create space between image and text */
-            transition: transform 0.3s, filter 0.3s;
-        }
-
-        .project-container:hover {
-            transform: scale(1.05);
-            filter: brightness(1.2);
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-        }
-
-        .project-container h3 {
-            font-size: 20px;
-            margin-bottom: 5px;
-            font-family: 'Inconsolata', sans-serif; /* Replace 'Your Desired Font' with the desired font name */
-            color: #322a28; 
-        } 
-
-        .project-container p {
-            font-size: 16px;
-            line-height: 1.6;
-            text-align: left; /* Align text to the left */
-            /* flex-grow: 1;  Allow text to take remaining space in flex container */
-        }
-
-        .project-container h3 a {
-            text-decoration: none; /* Remove underline */
-            color: #343a40; /* Set the default color */
-            transition: color 0.3s; /* Add transition for color change */
-        }
-
-        .project-container h3 a:hover {
-            color: #800b2a; /* Change color on hover */
-        }
-
-
-
-        /* Add the following style for the separation line */
-        .project-container:not(:last-child) {
-            border-bottom: 2px solid #e7cdc8; /* Change the color as needed */
-        }
-
-        .education-section {
-            padding: 20px;
-            width: 60%; /* Adjust the width of the education section */
-            box-sizing: border-box;
-            background-color: rgba(255, 255, 255, 0.9); /* Transparent white background */
-            border-radius: 10px; /* Rounded corners */
-            margin: 20px auto; /* Center the section on the page */
-            text-align: center;
-            position: relative;
-            flex-grow: 1; 
-        }
-
-        .education-container {
-            margin-bottom: 30px;
-            position: relative;
-            margin-left: 600px;
-        }
-
-        .education-container h2 {
-            font-size: 20px;
-            margin-bottom: 10px;
-            transition: font-size 0.3s; /* Add transition for size change on hover */
-        }
-
-        .education-container p {
-            font-size: 16px;
-            line-height: 1.6;
-            margin: 5px 0;
-        }
-
-        .education-container h2,
-        .education-container p {
-            text-align: left; /* Align text to the left */
-        }
-
-        .timeline {
-            position: absolute;
-            top: 50%;
-            left: 20;
-            transform: translateY(-50%); /* Center the timeline vertically */
-            width: 2px;
-            background-color: #343a40; /* Timeline color */
-            height: 100%; /* Adjust the height of the timeline */
-            margin-left: -100px; /* Adjust the spacing between the timeline and container */
-        }
-
-        .image-container {
-            position: absolute;
-            top: 50%;
-            left: -300px; /* Adjust the position of the image */
-            transform: translateY(-50%); /* Center the image vertically */
-            width: 100px; /* Adjust the width of the image container */
-            text-align: center;
-            transition: left 0.3s; /* Add transition for position change on hover */
-        }
-
-        .image-container img {
-            max-width: 120%;
-            border-radius: 50%; /* Make the image round */
-        }
-
-        .education-container:hover {
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            text-decoration: none;
+            color: var(--accent-primary);
+            font-size: 1.25rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(99, 102, 241, 0.1) 100%);
+            border: 1px solid rgba(0, 217, 255, 0.2);
+            transition: var(--transition);
             cursor: pointer;
         }
 
-        .education-container:hover h2 {
-            font-size: 24px; /* Increase font size on hover */
+        html[data-theme="light"] .social-icons a {
+            background: linear-gradient(135deg, rgba(8, 145, 178, 0.12) 0%, rgba(79, 70, 229, 0.12) 100%);
+            border-color: rgba(8, 145, 178, 0.3);
+            color: var(--accent-primary);
         }
 
-        .education-container:hover .image-container {
-            left: -250px; /* Adjust the position on hover */
+        .social-icons a:hover {
+            transform: translateY(-5px) scale(1.15);
+            background: var(--gradient-1);
+            color: var(--bg-dark);
+            box-shadow: 0 8px 24px rgba(0, 217, 255, 0.3);
         }
 
-        .publications-section {
-            padding: 20px;
+        html[data-theme="light"] .social-icons a:hover {
+            color: white;
+        }
+
+        .bio-section {
+            padding: 2.5rem;
+            flex: 1 1 65%;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .bio-section h2 {
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-size: var(--fs-lg);
+        }
+
+        .bio-section p {
+            font-size: var(--fs-base);
+            color: var(--text-secondary);
+            margin: 0.75rem 0;
+        }
+
+        .bio-section a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .bio-section a:hover {
+            color: var(--accent-tertiary);
+            text-decoration: underline;
+        }
+
+        .bio-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        /* .bio-list li {
+            margin-bottom: 0.75rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: var(--text-secondary);
+        } */
+
+        .bio-list li {
+            margin-bottom: 0.35rem;
+            line-height: 1.45;
+        }
+
+        .bio-list li::before {
+            content: '▹';
+            color: var(--accent-primary);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+        }
+
+        .projects-section, .education-section, .publications-section, .blog-section, .activities-section {
+            position: relative;
+            z-index: 1;
+            background: var(--card-bg);
+            border-radius: 1rem;
+            border: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
             width: 100%;
-            max-width: 900px; /* Adjust the maximum width as needed */
-            margin: 0 auto; /* Center the container */
+            max-width: 1200px;
+            margin: 2rem auto;
             box-sizing: border-box;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 10px;
-            margin-top: 20px;
             text-align: center;
-            
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .projects-section:hover, .education-section:hover, .publications-section:hover, .blog-section:hover, .activities-section:hover {
+            border-color: var(--border-color-hover);
+            box-shadow: var(--shadow-lg);
+        }
+
+        section > h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: var(--fs-xl);
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section > h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--gradient-1);
+            border-radius: 2px;
+        }
+
+.project-container, .blog-post, .education-container {
+            display: flex;
+            flex-direction: row;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+            text-align: left;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            transition: var(--transition);
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.8) 0%, rgba(20, 25, 35, 0.6) 100%);
+            border: 1px solid var(--border-color);
+            gap: 1.5rem;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .projects-scroll {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .projects-scroll::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .projects-scroll::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.5);
+            border-radius: 999px;
+        }
+
+        .project-card {
+            flex: 0 0 320px;
+            min-width: 320px;
+            max-width: 360px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: var(--transition);
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            scroll-snap-align: start;
+        }
+
+        .project-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-color-hover);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 0.9rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .project-card h3 {
+            font-size: var(--fs-md);
+            margin: 0;
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .project-card h3 a {
+            color: var(--accent-primary);
+            text-decoration: none;
+            overflow-wrap: anywhere;
+            word-break: break-word;
+        }
+
+        .project-card p {
+            font-size: var(--fs-sm);
+            color: var(--text-secondary);
+            margin: 0;
+            line-height: 1.45;
+        }
+
+        .project-card h3 a:hover {
+            color: var(--accent-tertiary);
         }
 
         .publication-container {
-            margin-bottom: 30px;
-            text-align: left;
-            /* border: 2px solid #8d5e58; */
-            border-radius: 10px;
-            padding: 20px;
-            transition: transform 0.3s, filter 0.3s, box-shadow 0.3s;
-            position: relative;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            align-items: start;
+
+            margin-bottom: 1.25rem;
+            padding: 1.25rem;
+
+            border-radius: 0.75rem;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+
+            transition: var(--transition);
         }
 
-        .publication-container:hover {
-                transform: scale(1.05);
-                filter: brightness(1.2);
-                box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
-            }
-
-        .publication-container h3 a {
-            text-decoration: none;
-            color: #343a40;
-            transition: color 0.3s;
+        .publication-left {
+            min-width: 0;
         }
 
-        .publication-container h3 a:hover {
-            color: #adb5bd;
+        .publication-right {
+            min-width: 0;
         }
 
+        .publication-container h3 {
+            margin: 0;
+            line-height: 1.35;
+            word-break: break-word;
+        }
 
         .publication-container p {
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 10px;
+            margin-top: 0.35rem;
+            line-height: 1.5;
         }
 
-        .publication-container:not(:last-child) {
-            border-bottom: 2px solid #e7cdc8;
+        html[data-theme="light"] .project-container,
+        html[data-theme="light"] .publication-container,
+        html[data-theme="light"] .blog-post,
+        html[data-theme="light"] .education-container {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(241, 245, 249, 0.7) 100%);
         }
 
-        .blog-section {
-        max-width: 900px; /* Adjust the maximum width as needed */
-        margin: 0 auto; /* Center the container */
-        padding: 20px;
-        box-sizing: border-box;
-        background-color: rgba(255, 255, 255, 0.9);
-        border-radius: 10px;
-        margin-top: 20px;
-        text-align: center;
+        .project-container::before, .publication-container::before, .blog-post::before, .education-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-2);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .project-container:hover, .publication-container:hover, .blog-post:hover, .education-container:hover {
+            transform: translateX(8px) translateY(-4px);
+            border-color: var(--border-color-hover);
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, rgba(26, 31, 46, 0.95) 0%, rgba(20, 25, 35, 0.7) 100%);
+        }
+
+        html[data-theme="light"] .project-container:hover,
+        html[data-theme="light"] .publication-container:hover,
+        html[data-theme="light"] .blog-post:hover,
+        html[data-theme="light"] .education-container:hover {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(241, 245, 249, 0.9) 100%);
+        }
+
+        .project-container:hover::before, .publication-container:hover::before, .blog-post:hover::before, .education-container:hover::before {
+            transform: scaleX(1);
+        }
+
+        .project-container img, .blog-post img {
+            max-width: 160px;
+            min-width: 140px;
+            height: auto;
+            border-radius: 0.75rem;
+            transitions: var(--transition);
+            flex-shrink: 0;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+        }
+
+        .project-container:hover img, .blog-post:hover img {
+            transform: scale(1.08);
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.2);
         }
 
         .blog-post {
-            display: flex;
-            align-items: center;
-            margin-bottom: 30px;
-            text-align: left;
-            transition: transform 0.3s, box-shadow 0.3s, filter 0.3s; /* Add transitions for smooth effects */
-            border-radius: 10px; /* Rounded corners for the container */
-            
-        }
-
-        .blog-post img {
-            max-width: 200px;
-            border-radius: 8px; /* Rounded corners for the image */
-            margin-right: 20px;
-            height: auto;
+            display: grid;
+            grid-template-columns: 140px minmax(0, 1fr);
+            gap: 1rem;
+            align-items: start;
+            min-height: 180px;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            transition: var(--transition);
+            overflow: hidden;
         }
 
         .blog-post:hover {
-            transform: scale(1.05); /* Increase size on hover */
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* Add shadow on hover */
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--border-color-hover);
+            background: var(--card-bg-hover);
         }
 
-        .blog-post:hover img {
-            filter: brightness(1.2); /* Lighten up on hover */
-        }
-        .blog-post:hover img {
-            transform: scale(1.05);
-            filter: brightness(1.2);
+        .blog-post img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            min-width: auto;
+            margin-bottom: 0;
         }
 
         .blog-content {
-            flex-grow: 1; /* Allow the content to grow and take available space */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
-        .blog-content h3 a {
+        .blog-content h3 {
+            margin-top: 0;
+            margin-bottom: 0.65rem;
+            font-size: var(--fs-md);
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .blog-post h3 a {
+            color: var(--accent-primary);
             text-decoration: none;
-            color: #343a40;
-            transition: color 0.3s;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
-        .blog-content h3 a:hover {
-            color: #adb5bd;
+        .blog-post p {
+            margin: 0;
+            color: var(--text-secondary);
+            line-height: 1.45;
         }
 
-        .blog-content p {
-            font-size: 16px;
-            line-height: 1.6;
-            margin-bottom: 10px;
+        html[data-theme="light"] .project-container:hover img,
+        html[data-theme="light"] .blog-post:hover img {
+            box-shadow: 0 0 30px rgba(8, 145, 178, 0.2);
         }
 
-           /* Style the text with icon container */
+        .project-container h3, .publication-container h3, .blog-content h3, .education-container h2 {
+            margin-bottom: 0.5rem;
+            margin-top: 0;
+            font-size: var(--fs-md);
+            color: var(--text-primary);
+        }
+
+        .project-container h3 a, .publication-container h3 a, .blog-content h3 a {
+            text-decoration: none;
+            color: var(--accent-primary);
+            transition: var(--transition);
+            font-weight: 600;
+            text-shadow: 0 0 1px rgba(255,255,255,0.1);
+            font-weight: 700;
+        }
+
+        .project-container:hover h3 a, .publication-container:hover h3 a, .blog-post:hover .blog-content h3 a {
+            color: var(--accent-tertiary);
+        }
+
+        .project-container p, .publication-container p, .blog-content p {
+            font-size: var(--fs-base);
+            text-align: left;
+            margin: 0.5rem 0 0 0;
+            color: var(--text-secondary);
+        }
+
+        .education-container {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+        
+        .education-container:last-child {
+            border-bottom: none;
+        }
+
+        .education-header {
+            flex: 1;
+        }
+
+        .education-container h2 {
+            font-size: var(--fs-md);
+            font-weight: 700;
+            margin: 0 0 0.3rem 0;
+            color: var(--accent-primary);
+            line-height: 1.3;
+        }
+
+        .education-container .degree {
+            font-size: var(--fs-sm);
+            font-style: italic;
+            color: var(--text-secondary);
+            margin: 0 0 0.5rem 0;
+            display: block;
+        }
+        
+        .education-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: var(--fs-sm);
+            color: var(--text-secondary);
+            margin-bottom: 0.6rem;
+        }
+        
+        .education-meta .location {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        
+        .education-meta .years {
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .education-container p {
+            font-size: var(--fs-sm);
+            margin: 0.2rem 0;
+            line-height: 1.4;
+        }
+        
+        .education-container .details {
+            font-size: var(--fs-sm);
+            margin-top: 0.4rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        
+        .education-container .text-with-icon {
+            margin: 0;
+        }
+
+        .timeline {
+            display: none;
+        }
+
+        .education-container .image-container {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 0;
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--border-color-hover);
+            transition: var(--transition);
+        }
+        
+        .image-container {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-md);
+            border: 2px solid var(--border-color-hover);
+            transition: var(--transition);
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .education-container:hover .image-container {
+            box-shadow: 0 0 30px rgba(0, 217, 255, 0.3);
+            border-color: rgba(0, 217, 255, 0.5);
+        }
+
+        html[data-theme="light"] .education-container:hover .image-container {
+            box-shadow: 0 0 30px rgba(8, 145, 178, 0.3);
+            border-color: rgba(8, 145, 178, 0.5);
+        }
+
         .text-with-icon {
-        display: flex;
-        align-items: center;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--text-secondary);
         }
 
-        /* Style the icon */
         .icon {
-        margin-right: 12px; /* Optional: Add some spacing between icon and text */
-        color: #007bff; /* Optional: Set the color of the icon */
+            color: var(--accent-primary);
+            flex-shrink: 0;
+            font-size: 1.1rem;
         }
 
         .activities-section {
-            padding: 20px;
-            width: 100%;
-            max-width: 900px; /* Adjust the maximum width as needed */
-            margin: 0 auto; /* Center the container */
-            box-sizing: border-box;
-            background-color: rgba(255, 255, 255, 0.9);
-            border-radius: 10px;
-            margin-top: 20px;
             text-align: left;
-            
         }
 
-        .activities-section h2{
-            text-align: center;
-            
+        /* .activities-section p {
+            padding: 0.75rem 0 0.75rem 1.25rem;
+            margin: 1rem 0;
+            border-left: 3px solid var(--border-color);
+            transition: var(--transition);
+            position: relative;
+            color: var(--text-secondary);
+        } */
+
+        .activities-section p {
+            color: var(--text-secondary);
+            padding: 0.35rem 0 0.35rem 1rem;
+            margin: 0.4rem 0;
+            line-height: 1.45;
+            transition: var(--transition);
+            position: relative;
         }
 
- 
+        .activities-section p:hover {
+            border-left-color: var(--accent-primary);
+            padding-left: 1.75rem;
+            color: var(--text-primary);
+        }
+
+        
+
+        .blog-content {
+            flex-grow: 1;
+        }
 
         footer {
-            background-color: #8d5e58;  /* 343a40 old color */
-            color: #ffffff;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(180deg, rgba(26, 31, 46, 0.8) 0%, rgba(15, 20, 25, 0.9) 100%);
+            color: var(--text-secondary);
             text-align: center;
-            padding: 10px 0;
+            padding: 2rem;
             width: 100%;
-        } 
+            margin-top: auto;
+            font-size: var(--fs-sm);
+            border-top: 1px solid var(--border-color);
+            backdrop-filter: blur(20px);
+            transition: var(--transition);
+        }
 
+        html[data-theme="light"] footer {
+            background: linear-gradient(180deg, rgba(248, 250, 252, 0.9) 0%, rgba(241, 245, 249, 0.8) 100%);
+        }
+
+        /* Media Queries - Tablet (768px and above) */
+        @media (min-width: 768px) {
+            .profile-bio-container {
+                flex-direction: row;
+            }
+
+            .profile-section {
+                flex: 0 1 35%;
+            }
+
+            .bio-section {
+                flex: 1 1 65%;
+            }
+
+            .project-container {
+                flex-direction: row;
+            }
+
+            .blog-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 1.5rem;
+                align-items: stretch;
+            }
+
+            .blog-post {
+                display: grid;
+                grid-template-columns: 140px minmax(0, 1fr);
+                gap: 1rem;
+                align-items: start;
+                min-height: 180px;
+            }
+
+            .blog-post img {
+                max-width: 180px;
+                width: 100%;
+                height: 140px;
+                object-fit: cover;
+            }
+        }
+
+        /* Media Queries - Mobile (under 768px) */
+        @media (max-width: 767px) {
+            :root {
+                --fs-base: 15px;
+                --fs-sm: 0.8rem;
+                --fs-md: 1rem;
+                --fs-lg: 1.15rem;
+                --fs-xl: 1.4rem;
+                --fs-xxl: 2rem;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1.5rem 1rem;
+                text-align: center;
+            }
+
+            .header-content {
+                width: 100%;
+            }
+
+            .theme-toggle {
+                width: 100%;
+                justify-content: center;
+            }
+
+            nav {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .menu-toggle {
+                display: block;
+                width: 100%;
+                text-align: right;
+                padding-right: 1.5rem;
+            }
+
+            .nav-menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                padding: 0;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            nav a {
+                display: block;
+                width: 100%;
+                padding: 0.875rem 1.25rem;
+                text-align: left;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .blog-grid {
+                display: block;
+                gap: 1rem;
+            }
+
+            .blog-post {
+                grid-template-columns: 1fr;
+            }
+
+            .flex-container {
+                flex-direction: column;
+                gap: 1.5rem;
+                padding: 1.5rem 1rem;
+            }
+
+            .profile-bio-container {
+                flex-direction: column;
+            }
+
+            .profile-section {
+                flex: 1 1 100%;
+                border-right: none;
+                border-bottom: 1px solid var(--border-color);
+                padding: 1.5rem;
+            }
+
+            .bio-section {
+                flex: 1 1 100%;
+                padding: 1.5rem;
+            }
+
+            .profile {
+                max-width: 110px;
+            }
+
+            .name {
+                font-size: var(--fs-lg);
+            }
+
+            .projects-section, .education-section, .publications-section, .blog-section, .activities-section {
+                padding: 1.5rem;
+                margin: 1.5rem auto;
+            }
+
+            .project-container, .publication-container, .blog-post, .education-container {
+                flex-direction: column;
+                padding: 1rem;
+                margin-bottom: 1.5rem;
+            }
+
+            .project-container img, .blog-post img {
+                max-width: 100%;
+                min-width: auto;
+                margin-bottom: 1rem;
+            }
+
+            .image-container {
+                width: 70px;
+                height: 70px;
+            }
+
+            .social-icons {
+                gap: 0.75rem;
+            }
+
+            .social-icons a {
+                width: 2.5rem;
+                height: 2.5rem;
+                font-size: 1rem;
+            }
+
+            .projects-scroll {
+                display: flex;
+                gap: 1.5rem;
+
+                overflow-x: auto;
+                overflow-y: hidden;
+
+                padding-bottom: 1rem;
+
+                scroll-snap-type: x mandatory;
+
+                scrollbar-width: thin;
+            }
+        }
+
+        /* Extra small devices (under 480px) */
+        @media (max-width: 479px) {
+            :root {
+                --fs-base: 14px;
+                --fs-sm: 0.75rem;
+                --fs-md: 0.95rem;
+                --fs-lg: 1.05rem;
+                --fs-xl: 1.25rem;
+                --fs-xxl: 1.75rem;
+            }
+
+            header {
+                padding: 1rem 0.75rem;
+            }
+
+            .profile {
+                max-width: 90px;
+            }
+
+            .flex-container {
+                padding: 1rem 0.75rem;
+                gap: 1rem;
+            }
+
+            nav a {
+                padding: 0.625rem 1rem;
+                font-size: var(--fs-sm);
+            }
+
+            .profile-section {
+                padding: 1rem;
+            }
+
+            .bio-section {
+                padding: 1rem;
+            }
+
+            .projects-section, .education-section, .publications-section, .blog-section, .activities-section {
+                padding: 1rem;
+                margin: 1rem auto;
+            }
+
+            .project-container, .publication-container, .blog-post, .education-container {
+                padding: 0.75rem;
+                margin-bottom: 1rem;
+            }
+
+            section > h2 {
+                font-size: var(--fs-lg);
+            }
+
+            .social-icons a {
+                width: 2rem;
+                height: 2rem;
+                font-size: 0.9rem;
+            }
+
+        }
     </style>
 </head>
 
 <body>
 
-    <!-- <header>
-        <h1>Welcome to My Page! :)</h1>
-        <p>Here I dump some of the projects I did at uni or in my free time.</p>
-    </header> -->
-
-    <nav>
-        <a href="#about">About me</a>
-        <a href="#education">Education</a>
-        <a href="#projects">Projects</a>
-        <a href="#publications">Publications</a>
-        <a href="#activities">Activities</a>
-        <a href="#blog">Blog</a>
-        <!-- Add more links for additional pages -->
-    </nav>
+    <header>
+        <div class="topbar-left">
+            <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <nav>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#about">About me</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#publications">Publications</a></li>
+                    <li><a href="#activities">Activities</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                </ul>
+            </nav>
+        </div>
+        <div class="topbar-actions">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+                <span>Theme</span>
+            </button>
+        </div>
+    </header>
 
     <div class="flex-container">
 
-        <section class="profile-section" id="about">
-            <img src="photo.jpg" alt="Your Photo" class="profile">
-            <div class="profile-description">
-                <p class="name">Nursulu Sagimbayeva</p>
-                <p class="affiliation">Universität des Saarlandes</p>
-                <p class="location">Saarbrücken/</p>
-                <!-- <p class="location">Almaty, Kazakhstan</p> -->
-                <div class="social-icons">
-
-
-                <a href="mailto:nurs.sagimbayeva@gmail.com"><i class="fas fa-envelope"></i></a>
-
-                <a style="margin: 0 5px 0 0" href="https://www.linkedin.com/in/nursulu-sagimbayeva-61383a208/">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                      
-                
-                <!-- <a style="margin: 0 5px 0 0" href="https://scholar.google.com/">
-                  <i class="ai ai-google-scholar" style="font-size:1.2rem"></i>
-                </a>   -->
-                
-        
-                
-                <a style="margin: 0 5px 0 0" href="assets/CV2024.pdf">
-                  <i class="ai ai-cv" style="font-size:1.3rem;"></i>
-                </a>
-                
-        
-                
-                <a style="margin: 0 5px 0 0" href="https://github.com/nursaltyn">
-                  <i class="fab fa-github"></i>
-                </a>
-                
-                
-                <a style="margin: 0 0 0 0" href="https://medium.com/@nurs.sagimbayeva">
-                  <i class="fab fa-medium"></i>
-                </a>
-                
+        <div class="profile-bio-container">
+            <section class="profile-section" id="about">
+                <img src="photo.jpg" alt="Your Photo" class="profile">
+                <div class="profile-description">
+                    <p class="name">Nursulu Sagimbayeva</p>
+                    <p class="affiliation">Universität des Saarlandes</p>
+                    <p class="location">Saarbrücken, Germany</p>
+                    <div class="social-icons">
+                        <a href="mailto:nurs.sagimbayeva@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+                        <a href="https://www.linkedin.com/in/nursulu-sagimbayeva-61383a208/" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                        <a href="assets/CV_2026_updated.pdf" aria-label="CV"><i class="ai ai-cv" style="font-size:1.3rem;"></i></a>
+                        <a href="https://github.com/nursaltyn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+                        <a href="https://medium.com/@nurs.sagimbayeva" aria-label="Medium"><i class="fab fa-medium"></i></a>
+                    </div>
                 </div>
+            </section>
 
-            <!-- <div class="social-icons">
-                <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
-                <a href="https://github.com"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.linkedin.com/in/your-linkedin-profile" target="_blank"><i class="fab fa-linkedin">GM</i></a>
-                <a href="https://scholar.google.com/citations/your-google-scholar" target="_blank"><i class="fas fa-graduation-cap">CV</i></a>
-                <a href="mailto:your-email@gmail.com"><i class="fas fa-envelope"></i>GM</a>
-               Add more social media icons as needed -->
-            </div> 
-        </section>
+            <section class="bio-section" id="bio">
+                <h2>About me</h2>
+                <p>I am a M.Sc. student in <a href="https://www.uni-saarland.de/en/department/lst.html">Language Science and Technology</a> at Saarland University in Saarbrücken.
+                I'm excited about Explainable AI, Mechanistic Interpretability, Brain-AI Alignment, Health/MedTech, and startups 🚀</p>
+                <p>At the moment, I am looking forward to <b>pursuing a Ph.D. or a research engineering position</b> related to these fields.</p>
 
-        <section class="bio-section" id="bio">
-            <h2>About me</h2>
-            <p>I am a M.Sc. student in <a href="https://www.uni-saarland.de/en/department/lst.html">Language Science and Technology</a> at the University of Saarland in Saarbrücken. </p>
-            I'm excited about Explanaible AI, Mechanistic Interpretability, Health/MedTech, and startups 🚀
+                <h2>Mini-bio</h2>
+                <p>During my Master's, I got the chance to explore both industry and research work. As a working student at <a href="https://www.mpiriq.de/de/about">MPIRIQ</a>, I contributed to clinical NLP applications and developed evaluation pipelines. Prior to that, I interned at the Group Investment Management department at <a href="https://www.munichre.com/en.html">Munich RE</a>, where I had an opportunity to propose and implement the first AI project in the department. Before that, I worked as a Research Assistant at the <a href="https://www.i2sc.net/">Interdisciplinary Institute for Societal Computing (I2SC)</a> led by <a href="https://scholar.google.com/citations?hl=en&user=3YDUbP0AAAAJ">Prof. Dr. Ingmar Weber</a>; we created a <a href="https://workshop-proceedings.icwsm.org/pdf/2025_29.pdf">benchmark</a> on detecting inconsistencies in political texts. In parallel to these experiences, I've been working on a project on brain-LLM alignment, which I ended up pursuing as my Master's thesis supervised by <a href="https://mtoneva.com/">Dr. Mariya Toneva</a> and <a href="https://www.mhahn.info/">Prof. Dr. Michael Hahn</a>.</p>
+                <p>Happy to connect via <a href="mailto:nurs.sagimbayeva@gmail.com">Gmail</a> or <a href="https://www.linkedin.com/in/nursulu-sagimbayeva-61383a208/">LinkedIn</a> :)</p>
+            </section>
+        </div>
 
-            <p>Happy to connect via
-                <a href="mailto:nurs.sagimbayeva@gmail.com">Gmail</a> or <a href="https://www.linkedin.com/in/nursulu-sagimbayeva-61383a208/">LinkedIn</a> :)
-            </p>
-
-            <h2>Mini-bio</h2>
-
-            <p>I spent past half a year doing an internship at the Group Investment Management department at <a href="https://www.munichre.com/en.html?utm_source=google&utm_medium=mrgroupad&utm_campaign=aon25&utm_term=global-brand&utm_content=text&gad_source=1">Munich RE</a>, and had an opportunity to propose/implement the first AI project in the department.</p>
-            <p>
-                Before that, I worked as a Research Assistant in the <a href="https://www.i2sc.net/">Interdisciplinary Institute for Societal Computing Group (I2SC)</a> 
-                led by <a href="https://scholar.google.com/citations?hl=en&user=3YDUbP0AAAAJ">Prof. Dr. Ingmar Weber (Alexander von Humboldt Professor for AI).</a>.
-                We created a benchmark on detecting inconsistencies in political texts - for example, between what politicians claim in their manifesto VS what they say on the interviews. You can check the paper out <a href="https://workshop-proceedings.icwsm.org/pdf/2025_29.pdf">here :)</a>
-            </p>
-            <p>I obtained my Bachelor's degree in Translation Studies at the <a href="https://www.kaznu.kz/en/">Al-Farabi Kazakh National University</a>. 
-                Towards the end of my third year, I discovered 
-                the existence of Computational Linguisitcs. The idea that such a complex entity as Language can be described by 
-                numbers and vectors blew my mind. I started studying Python, Statistics, NLP and machine-learning courses myself online,
-                and immediately after graduation, I went to pursue my Master's in Natural Language Processing.</p>
-                
-            <p>It's been a fun journey ever since, and I am looking forward to working on more interesting projects!
-            </p>
-
+        <div class="activities-section" id="activities">
+        <h2>Activities</h2>
         
-            
-    
-        </section>
+        <p><b>May, 2026: </b>Gave a <a href="https://medium.com/@nurs.sagimbayeva/does-your-chatbot-hold-grudges-against-you-eb11bad021e6">talk</a> on studying the influence of user politeness on AI Assistant behavior at <a href="https://talks.stuts.de/de/stuts79/public/schedule">StUTS-79</a> in Berlin, Germany.</p>
 
-        <section class="education-section" id="education">
-            <div class="education-container">
-                <div class="timeline"></div>
-                <div class="image-container">
-                    <img src="uni_uds.jpg" alt="University 1 Logo">
-                </div>
-                <h2>Universität des Saarlandes</h2>
-                <p><em>M.Sc. in Language Science and Technology</em></p>
+        <p><b>November, 2025: </b>Gave a talk on using Mechanistic Interpretability to study Brain-AI Alignment at <a href="https://talks.stuts.de/en/stuts78/public/events">StUTS-78</a> in Stuttgart, Germany.</p>
 
-    
-                <p><div class="text-with-icon">
-                    <!-- Map marker icon -->
-                    <i class="fa fa-map-marker" aria-hidden="true">&nbsp; </i> 
-                
-                    <!-- Your line of text -->
-                    <p>Saarbrücken, Germany</p>
-                  </div></p>
-                <p>October 2022 - present</p>
-                <p><b>Coursework</b>: Computational Linguistics • Statistics with R • Statistical Natural Language Processing • Empirical Methods • Math (Linear Algebra, Calculus) • Python • Neural Networks •
-                    Machine Learning • Trustworthy Machine Learning • Ethics for Nerds • Machine Translation </p>
-                <p><b>Seminars</b>: What Do Pretrained Language Models Really Understand? • Machine Learning for NLP • Brain-Computer Interfaces
-                    • Bridging Language in Machines with Language in the Brain • Efficient and Robust NLP • Interpreting and Analyzing Neural Language Models</p>
-                <p><b>Software Projects</b>: Deep Learning for the Processing and Interpretation of Literary Texts • 
-                    BERT and friends: Pretrained LMs in Natural Language Understanding</p>
-                <p><b>Current GPA</b>: 1.5/4.0 (best: 1.0)</p>
-            </div>
-    
-            <div class="education-container">
-                <div class="timeline"></div>
-                <div class="image-container">
-                    <img src="university-of-warsaw.png" alt="University 2 Logo">
-                </div>
-                <h2>University of Warsaw</h2>
+        <p><b>August, 2025: </b>Presented our <a href="https://openreview.net/pdf?id=LGxXZq39cZ">poster</a> on Encoding Brain Regions with Sentiment-Relevant Circuits in LLMs at <a href="https://2025.ccneuro.org/">CCN-2025</a>.</p>
 
-                <p><em>Exchange student</em></p>
+        <p><b>June, 2025: </b>Presented our paper on Inconsistency detection at <a href="https://workshop-proceedings.icwsm.org/abstract.php?id=2025_22">ICWSM MisD workshop</a>.</p>
 
-                <p><div class="text-with-icon">
-                    <!-- Map marker icon -->
-                    <i class="fa fa-map-marker" aria-hidden="true">&nbsp; </i> 
-                
-                    <!-- Your line of text -->
-                    <p>Warsaw, Poland</p>
-                  </div></p>
+        <p><b>May, 2025: </b>Started a working student position at <a href="https://www.mpiriq.de/de/about">MPIRIQ</a> as a clinical NLP research engineer.</p>
 
-                <p>October 2019 - February 2020;</p>
-                <p>October 2021 - February 2022</p>
-                <p><b>Coursework 4th year</b>: Text Mining and Social Media Mining • Introduction to Pragmatics • 
-                    Noam Chomsky's Concept of Language • Perspective in Language • Research Methods in Linguistics • Grammar in Text • 
-                    Polish language course - upper intermediate level B2</p>
-                <p><b>Coursework 2nd year</b>: Analytic Philosophy • Cognitive Linguistics • Introduction to Economics • 
-                    Introduction to Sociolinguistics • Language and international relations. Linguistic support for interdisciplinary research • 
-                    Transnational Corporations • Does it pay to invest in human capital? Theory and empirical evidence</p>
-            </div>
-
-            <div class="education-container">
-                <div class="timeline"></div>
-                <div class="image-container">
-                    <img src="kaznu.jpg" alt="University 3 Logo">
-                </div>
-                <h2>Al-Farabi Kazakh National University</h2>
-                <p><em>B.A. in Translation Studies</em></p>
-                <p><div class="text-with-icon">
-                    <!-- Map marker icon -->
-                    <i class="fa fa-map-marker" aria-hidden="true">&nbsp; </i> 
-                
-                    <!-- Your line of text -->
-                    <p>Almaty, Kazakhstan</p> 
-                  </div></p>
-                <p>2018 - 2022</p>
-                <p><b>GPA</b>: 3.75/4.0 (best: 4.0)</p>
-                <p><b>Thesis topic</b>: exploring how peculiarities of user-generated content in the Kazakh language 
-                    affect the subjective quality of machine translation in Kazakh-Russian language pair (grade 98/100)</p>
-            </div>
-
-        </section>
-
+        <p><b>Nov,2024 - May,2025: </b>Did an internship at the Group Investment Management department at <a href="https://www.munichre.com/en.html">Munich RE</a>.</p>
         
-        <section class="projects-section" id="projects">
-            <h2>Projects</h2>
-            <div class="project-container">
-                <img src="project_1.png" alt="Project 1 Image">
-                <h3><a href="projects\spotify_project\spotify_project.html">All you need is love? Most popular song topics around the world</a></h3> 
-                <p></p>
-            </div>
+        <!-- <p><b>Oct 2024:</b> Became a holder of <a href="https://www.deutschlandstipendium.de/deutschlandstipendium/de/services/english/the-deutschlandstipendium-best-of-both-worlds-for-students.html">Deutschlandstipendium</a> 2024-2025 for high-achieving students!</a></p> -->
         
-            <div class="project-container">
-                <img src="project_2.png" alt="Project 2 Image">
-                <h3><a href="projects\project_literature\project_literature.html">Discovering mental disorders in literary characters</a></h3>
-            </div>
+        <p><b>17-19 Nov, 2023: </b> Participated with an idea at Techstars <a href="https://gruendercampus-saar.de/startup-weekend/">StartUp Weekend</a> organized by <a href="https://www.uds-triathlon.de/">Thriatlon</a> in Saarbrücken.</p>
 
-            <div class="project-container">
-                <img src="project_3.png" alt="Project 3 Image">
-                <h3><a href="https://huggingface.co/spaces/YouNameIt/YouNameIt_chatbot">YouNameIt! A chatbot assisting patients with aphasia</a></h3>
-            </div>
-
-            <div class="project-container">
-                <img src="project_5.png" alt="Project 5 Image">
-                <h3><a href="https://github.com/nursaltyn/brain_llms_alignment/tree/main">Brain Decoding: measuring variance in GPT explained by different brain regions</a></h3>
-            </div>
-
-            <div class="project-container">
-                <img src="project_4.png" alt="Project 4 Image">
-                <h3><a href="projects\go_together.html">GoTogether: A restaurant recommendation app for 2+ users</a></h3>
-            </div>
-
-            <div class="project-container">
-                <img src="project_6.png" alt="Project 6 Image">
-                <h3><a href="projects\bci_kitchen.html">Brain-Controlled Kitchen: A brain-computer interface for navigating through the recipe using Imagined Speech from EEG</a></h3>
-            </div>
+        <p><b>06.10.2023: </b> Our team received the Best paper award in the <a href="https://netmob2023challenge.networks.imdea.org/">NetMob challenge 2023!</a></p>
         
-            <!-- Add more project containers as needed -->
-        </section>
+        <p><b>Oct 2023: </b> Became a holder of <a href="https://www.deutschlandstipendium.de/deutschlandstipendium/de/services/english/the-deutschlandstipendium-best-of-both-worlds-for-students.html">Deutschlandstipendium</a> 2023-2024.</a></p>
 
+        <p><b>7-8 Sept, 2023: </b> Presenting a poster at the <a href="https://www.i2sc.net/events/i2sc-kick-off-event/">Opening</a> of the <a href="https://www.i2sc.net/home">Interdisciplinary Institute for Societal Computing</a>.</p>
+
+        <p><b>30.06.2023: </b> Gave a talk about my <a href="https://nursaltyn.github.io/projects/spotify_project/spotify_project.html">project</a> on topic modeling in songs at <a href="https://linguistik.computer/">TaCoS 2023</a> student conference at the University of Dusseldorf.</p>
+
+        <p><b>07.06.2023: </b> Presented my essay on on a Kazakh slur and hypotheses on slur reclamations at <a href="https://cognition.ens.fr/en/agenda/stal-2023-slurring-terms-across-languages-7-8-june-2023-16778">STAL-2023</a> conference at Ecole Normale Supérieure, Paris.</p>
+
+        <p><b>31.05.2023: </b> Started working as a Research Assistant at the <a href="https://www.i2sc.net/">Interdisciplinary Institute for Societal Computing</a> under the supervision of <a href="https://scholar.google.com/citations?hl=en&user=3YDUbP0AAAAJ">Prof. Dr. Ingmar Weber</a>.</p>
+
+        <p><b>01.10.2022: </b> Started my studies at Saarland University in the M.Sc. program in <a href="https://www.uni-saarland.de/en/department/lst.html">Language Science and Technology</a>!</p>
+        
     </div>
+
 
     <div class="publications-section" id="publications">
         <h2>Publications</h2>
-    
+
         <div class="publication-container">
-            <h3><a href="https://workshop-proceedings.icwsm.org/pdf/2025_29.pdf" target="_blank">Misleading through Inconsistency: A Benchmark for Political Inconsistencies
+            <div class="publication-left">
+                <h3><a href="https://workshop-proceedings.icwsm.org/pdf/2025_29.pdf" target="_blank">Encoding Brain Regions with Sentiment-Relevant Circuits in LLMs</a></h3>
+            </div>
+             <div class="publication-right">
+                <p>Poster at <a href="https://openreview.net/pdf?id=LGxXZq39cZ">Cognitive Computational Neuroscience (2025)</a>. Nursulu Sagimbayeva, Dota Tianai Dong</p>
+            </div>
+        </div>
+
+        <div class="publication-container">
+            <div class="publication-left">
+                <h3><a href="https://workshop-proceedings.icwsm.org/pdf/2025_29.pdf" target="_blank">Misleading through Inconsistency: A Benchmark for Political Inconsistencies
 Detection (2025)</a></h3>
-            <p>In proceedings of the 1st Workshop on <a href="https://netmob2023challenge.networks.imdea.org/">Misinformation Detection in the Era of LLMs (MisD)</a>. Nursulu Sagimbayeva, Ruveyda Betül Bahçeci, Ingmar
+            </div>
+             <div class="publication-right">
+                <p>In proceedings of the 1st Workshop on <a href="https://netmob2023challenge.networks.imdea.org/">Misinformation Detection in the Era of LLMs (MisD)</a>. Nursulu Sagimbayeva, Ruveyda Betül Bahçeci, Ingmar
                 Weber</p>
+            </div>
         </div>
 
         <div class="publication-container">
@@ -714,39 +1385,133 @@ Detection (2025)</a></h3>
     
     </div>
 
-    <div class="activities-section" id="activities">
-        <h2>Activities</h2>
+        <section class="education-section" id="education">
+            <div class="education-container">
+                <div class="image-container">
+                    <img src="uni_uds.jpg" alt="University 1 Logo">
+                </div>
+                <div class="education-header">
+                    <div>
+                        <h2>Universität des Saarlandes</h2>
+                        <span class="degree">M.Sc. in Language Science and Technology</span>
+                    </div>
+                    <div class="education-meta">
+                        <div class="location">
+                            <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            <span>Saarbrücken, Germany</span>
+                        </div>
+                        <div class="years">Oct 2022 - present</div>
+                    </div>
+                    <div class="details">
+                        <p><b>Current GPA</b>: 1.4/4.0 (best: 1.0)</p>
+                        <p><b>Coursework</b>: Computational Linguistics • Statistics with R • Statistical Natural Language Processing • Empirical Methods • Math (Linear Algebra, Calculus) • Python • Neural Networks • Machine Learning • Trustworthy Machine Learning • Ethics for Nerds • Machine Translation</p>
+                        <p><b>Seminars</b>: What Do Pretrained Language Models Really Understand? • Machine Learning for NLP • Brain-Computer Interfaces • Bridging Language in Machines with Language in the Brain • Efficient and Robust NLP • Interpreting and Analyzing Neural Language Models</p>
+                        <p><b>Software Projects</b>: Deep Learning for the Processing and Interpretation of Literary Texts • BERT and friends: Pretrained LMs in Natural Language Understanding</p>
+                    </div>
+                </div>
+            </div>
     
-        <p><b>June, 2025 :</b>Presented our paper on Inconsistency detection at ICWSM MisD workshop.</p>
+            <div class="education-container">
+                <div class="image-container">
+                    <img src="university-of-warsaw.png" alt="University 2 Logo">
+                </div>
+                <div class="education-header">
+                    <div>
+                        <h2>University of Warsaw</h2>
+                        <span class="degree">Exchange student</span>
+                    </div>
+                    <div class="education-meta">
+                        <div class="location">
+                            <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            <span>Warsaw, Poland</span>
+                        </div>
+                        <div class="years">Oct 2019 - Feb 2020; Oct 2021 - Feb 2022</div>
+                    </div>
+                    <div class="details">
+                        <p><b>Coursework 4th year</b>: Text Mining and Social Media Mining • Introduction to Pragmatics • Noam Chomsky's Concept of Language • Perspective in Language • Research Methods in Linguistics • Grammar in Text • Polish language course - upper intermediate level B2</p>
+                        <p><b>Coursework 2nd year</b>: Analytic Philosophy • Cognitive Linguistics • Introduction to Economics • Introduction to Sociolinguistics • Language and international relations. Linguistic support for interdisciplinary research • Transnational Corporations • Does it pay to invest in human capital? Theory and empirical evidence</p>
+                    </div>
+                </div>
+            </div>
 
-        <p><b>Nov,2024 - May,2025 :</b>Did an internship at the Group Investment Management department at Munich RE.</p>
+            <div class="education-container">
+                <div class="image-container">
+                    <img src="kaznu.jpg" alt="University 3 Logo">
+                </div>
+                <div class="education-header">
+                    <div>
+                        <h2>Al-Farabi Kazakh National University</h2>
+                        <span class="degree">B.A. in Translation Studies</span>
+                    </div>
+                    <div class="education-meta">
+                        <div class="location">
+                            <i class="fa fa-map-marker" aria-hidden="true"></i>
+                            <span>Almaty, Kazakhstan</span>
+                        </div>
+                        <div class="years">2018 - 2022</div>
+                    </div>
+                    <div class="details">
+                        <p><b>GPA</b>: 3.75/4.0 (best: 4.0)</p>
+                        <p><b>Thesis topic</b>: exploring how peculiarities of user-generated content in the Kazakh language affect the subjective quality of machine translation in Kazakh-Russian language pair (grade 98/100)</p>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
         
-        <!-- <p><b>Oct 2024:</b> Became a holder of <a href="https://www.deutschlandstipendium.de/deutschlandstipendium/de/services/english/the-deutschlandstipendium-best-of-both-worlds-for-students.html">Deutschlandstipendium</a> 2024-2025 for high-achieving students!</a></p> -->
+        <section class="projects-section" id="projects">
+            <h2>Projects</h2>
+            <div class="projects-scroll">
+                <article class="project-card">
+                    <img src="evil_chatbot_cover.png" alt="Project User Politeness Image">
+                    <h3><a href="https://medium.com/@nurs.sagimbayeva/does-your-chatbot-hold-grudges-against-you-eb11bad021e6">Does Your Chatbot Hold Grudges Against You?</a></h3>
+                    <p>A study on the influence of user politeness VS rudeness on AI Assistant behavior.</p>
+                </article>
+                <article class="project-card">
+                    <img src="project_1.png" alt="Project 1 Image">
+                    <h3><a href="projects\spotify_project\spotify_project.html">All you need is love? Most popular song topics around the world</a></h3>
+                    <p>Song topic exploration across countries with NLP and visual analytics.</p>
+                </article>
+                <article class="project-card">
+                    <img src="project_2.png" alt="Project 2 Image">
+                    <h3><a href="projects\project_literature\project_literature.html">Discovering mental disorders in literary characters</a></h3>
+                    <p>Literary analysis project identifying character traits with NLP.</p>
+                </article>
+                <article class="project-card">
+                    <img src="project_3.png" alt="Project 3 Image">
+                    <h3><a href="https://huggingface.co/spaces/YouNameIt/YouNameIt_chatbot">YouNameIt! A chatbot assisting patients with aphasia</a></h3>
+                    <p>Interactive support chatbot designed for aphasia patients.</p>
+                </article>
+                <article class="project-card">
+                    <img src="project_5.png" alt="Project 5 Image">
+                    <h3><a href="https://github.com/nursaltyn/brain_llms_alignment/tree/main">Brain Decoding: measuring variance in GPT explained by different brain regions</a></h3>
+                    <p>A cognitive alignment study comparing brain signals and LLM attention.</p>
+                </article>
+                <article class="project-card">
+                    <img src="project_4.png" alt="Project 4 Image">
+                    <h3><a href="projects\go_together.html">GoTogether: A restaurant recommendation app for 2+ users</a></h3>
+                    <p>Group recommendation app that helps friends decide together.</p>
+                </article>
+                <article class="project-card">
+                    <img src="project_6.png" alt="Project 6 Image">
+                    <h3><a href="projects\bci_kitchen.html">Brain-Controlled Kitchen: A brain-computer interface for navigating through the recipe using Imagined Speech from EEG</a></h3>
+                    <p>A BCI-driven kitchen navigation prototype powered by EEG signals.</p>
+                </article>
+            </div>
         
-        <p><b>17-19 Nov, 2023:</b> Participated with an idea at Techstars <a href="https://gruendercampus-saar.de/startup-weekend/">StartUp Weekend</a> organized by <a href="https://www.uds-triathlon.de/">Thriatlon</a> in Saarbrücken.</p>
+            <!-- Add more project containers as needed -->
+        </section>
 
-        <p><b>06.10.2023:</b> Our team received the Best paper award in the <a href="https://netmob2023challenge.networks.imdea.org/">NetMob challenge 2023!</a></p>
-        
-        <p><b>Oct 2023:</b> Became a holder of <a href="https://www.deutschlandstipendium.de/deutschlandstipendium/de/services/english/the-deutschlandstipendium-best-of-both-worlds-for-students.html">Deutschlandstipendium</a> 2023-2024 for high-achieving students!</a></p>
-
-        <p><b>7-8 Sept, 2023:</b> Presenting a poster at the <a href="https://www.i2sc.net/events/i2sc-kick-off-event/">Opening</a> of the <a href="https://www.i2sc.net/home">Interdisciplinary Institute for Societal Computing</a>.</p>
-
-        <p><b>30.06.2023:</b> Gave a talk about my <a href="https://nursaltyn.github.io/projects/spotify_project/spotify_project.html">project</a> on topic modeling in songs at <a href="https://linguistik.computer/">TaCoS 2023</a> student conference at the University of Dusseldorf.</p>
-
-        <p><b>07.06.2023:</b> Presented my essay on on a Kazakh slur and hypotheses on slur reclamations at <a href="https://cognition.ens.fr/en/agenda/stal-2023-slurring-terms-across-languages-7-8-june-2023-16778">STAL-2023</a> conference at Ecole Normale Supérieure, Paris.</p>
-
-        <p><b>31.05.2023:</b> Started working as a Research Assistant at the <a href="https://www.i2sc.net/">Interdisciplinary Institute for Societal Computing</a> under the supervision of <a href="https://scholar.google.com/citations?hl=en&user=3YDUbP0AAAAJ">Prof. Dr. Ingmar Weber</a>.</p>
-
-        <p><b>01.10.2022:</b> Started my studies at Saarland University in the M.Sc. program in <a href="https://www.uni-saarland.de/en/department/lst.html">Language Science and Technology</a>!</p>
-        
     </div>
+
 
     <div class="blog-section" id="blog">
         <h2>Blog</h2>
-    
-        <div class="blog-post">
-            <img src="blogs/vera_demberg.jpeg" alt="Blog Post 1 Image">
-            <div class="blog-content">
+        <div class="blog-grid">
+            <div class="blog-post">
+                <img src="blogs/vera_demberg.jpeg" alt="Blog Post 1 Image">
+                <div class="blog-content">
                 <h3><a href="https://medium.com/@nurs.sagimbayeva/there-is-a-lot-more-to-understand-than-what-is-literally-said-vera-demberg-on-surprisal-theory-edea68e68de2?source=user_profile---------4----------------------------" target="_blank">“There is a lot more to understand than what is literally said”</a></h3>
                 <p>Interview with Vera Demberg on Surprisal theory, discourse, and NLP trends</p>
             </div>
@@ -775,32 +1540,203 @@ Detection (2025)</a></h3>
                 <p>Interview with Badr Abdullah on speech processing</p>
             </div>
         </div>
-    
-        <!-- Add more blog posts as needed -->
-    
     </div>
-    
+    <!-- Add more blog posts as needed -->
+    </div>
 
     <footer>
-        <p>&copy; 2024 nursaltyn. All rights reserved.</p>
+        <p>&copy; 2026 nursaltyn. All rights reserved.</p>
     </footer>
 
     <script>
+        const THEME_KEY = 'theme-preference';
+        const DARK_THEME = 'dark';
+        const LIGHT_THEME = 'light';
+
+        // Initialize theme
+        function initializeTheme() {
+            // Check localStorage
+            let theme = localStorage.getItem(THEME_KEY);
+            
+            // If no preference, check system preference
+            if (!theme) {
+                theme = LIGHT_THEME;
+            }
+            
+            // Apply theme
+            setTheme(theme);
+        }
+
+        // Set theme
+        function setTheme(theme) {
+            document.documentElement.setAttribute('data-theme', theme);
+            localStorage.setItem(THEME_KEY, theme);
+            updateThemeIcon(theme);
+        }
+
+        // Update theme icon
+        function updateThemeIcon(theme) {
+            const icon = document.getElementById('themeIcon');
+            if (icon) {
+                icon.className = theme === DARK_THEME ? 'fas fa-sun' : 'fas fa-moon';
+            }
+        }
+
+        // Toggle theme
+        function toggleTheme() {
+            const current = document.documentElement.getAttribute('data-theme') || DARK_THEME;
+            const newTheme = current === DARK_THEME ? LIGHT_THEME : DARK_THEME;
+            setTheme(newTheme);
+        }
+
+        // Cursor tracking effect
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+            
+            document.documentElement.style.setProperty('--mouse-x', x);
+            document.documentElement.style.setProperty('--mouse-y', y);
+        });
+
         document.addEventListener("DOMContentLoaded", function() {
-            // Add smooth scrolling to anchor links
+            // Initialize theme
+            initializeTheme();
+
+            // Theme toggle button
+            const themeToggle = document.getElementById('themeToggle');
+            if (themeToggle) {
+                themeToggle.addEventListener('click', toggleTheme);
+            }
+
+            // Mobile menu toggle
+            const menuToggle = document.getElementById("menuToggle");
+            const navMenu = document.getElementById("navMenu");
+
+            if (menuToggle) {
+                menuToggle.addEventListener("click", function() {
+                    navMenu.classList.toggle("active");
+                    const isExpanded = navMenu.classList.contains("active");
+                    menuToggle.setAttribute("aria-expanded", isExpanded);
+                });
+            }
+
+            // Close menu when a link is clicked
+            const navLinks = document.querySelectorAll(".nav-menu a");
+            navLinks.forEach(link => {
+                link.addEventListener("click", function() {
+                    navMenu.classList.remove("active");
+                    if (menuToggle) {
+                        menuToggle.setAttribute("aria-expanded", "false");
+                    }
+                });
+            });
+
+            // Add smooth scrolling to anchor links with animation
             document.querySelectorAll('a[href^="#"]').forEach(anchor => {
                 anchor.addEventListener('click', function (e) {
                     e.preventDefault();
-    
-                    document.querySelector(this.getAttribute('href')).scrollIntoView({
-                        behavior: 'smooth'
-                    });
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                        
+                        // Add a highlight animation
+                        target.style.animation = 'none';
+                        setTimeout(() => {
+                            target.style.animation = 'highlight 0.6s ease';
+                        }, 10);
+                    }
                 });
             });
+
+            // Close mobile menu when clicking outside
+            document.addEventListener("click", function(event) {
+                const isClickInsideNav = navMenu && navMenu.contains(event.target);
+                const isClickInsideToggle = menuToggle && menuToggle.contains(event.target);
+                
+                if (!isClickInsideNav && !isClickInsideToggle && navMenu && navMenu.classList.contains("active")) {
+                    navMenu.classList.remove("active");
+                    if (menuToggle) {
+                        menuToggle.setAttribute("aria-expanded", "false");
+                    }
+                }
+            });
+
+            // Intersection Observer for fade-in animations
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all containers
+            document.querySelectorAll('.project-container, .education-container, .publication-container, .blog-post').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+
+            // Observe profile and bio sections
+            document.querySelectorAll('.profile-bio-container').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Add animation keyframes dynamically
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes highlight {
+                0% {
+                    box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+                }
+                100% {
+                    box-shadow: 0 0 0px rgba(0, 217, 255, 0);
+                }
+            }
+
+            @keyframes float {
+                0%, 100% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+            }
+
+            .social-icons a:hover {
+                animation: float 0.6s ease-in-out;
+            }
+
+            html[data-theme="light"] @keyframes highlight {
+                0% {
+                    box-shadow: 0 0 20px rgba(8, 145, 178, 0.5);
+                }
+                100% {
+                    box-shadow: 0 0 0px rgba(8, 145, 178, 0);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Listen to system theme changes
+        window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+            if (!localStorage.getItem(THEME_KEY)) {
+                setTheme(e.matches ? DARK_THEME : LIGHT_THEME);
+            }
         });
     </script>
     
-
 </body>
 
 </html>
